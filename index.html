@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hikaye Diyagrami</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar__group">
+      <button id="add-node">+ Kutucuk</button>
+      <button id="connect-mode">Baglanti Modu</button>
+      <button id="delete-node">Sil</button>
+    </div>
+    <div class="toolbar__group">
+      <label>Box Renk <input type="color" id="box-color" value="#ffd166" /></label>
+      <label>Line Renk <input type="color" id="line-color" value="#118ab2" /></label>
+      <button id="add-image">Resim Ekle</button>
+    </div>
+    <div class="toolbar__group">
+      <button id="theme-toggle">Tema: Acik</button>
+      <button id="save-diagram">Kaydet</button>
+      <button id="backup-diagram">Yedekle</button>
+      <button id="restore-diagram">Yedekten Geri Yukle</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="canvas" id="canvas">
+      <svg class="connections" id="connections"></svg>
+    </section>
+  </main>
+
+  <input type="file" id="image-picker" accept="image/*" hidden />
+
+  <script src="renderer.js"></script>
+</body>
+</html>

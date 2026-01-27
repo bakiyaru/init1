@@ -1,0 +1,30 @@
+{
+  "name": "story-diagram",
+  "version": "0.1.0",
+  "description": "Electron tabanli hikaye diyagram uygulamasi",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^29.4.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.story.diagram",
+    "productName": "StoryDiagram",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}

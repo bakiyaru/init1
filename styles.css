@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f6f7fb;
+  --bg-accent: #e0e7ff;
+  --text: #0f172a;
+  --toolbar-bg: rgba(255, 255, 255, 0.9);
+  --toolbar-text: #0f172a;
+  --toolbar-border: rgba(148, 163, 184, 0.35);
+  --button-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --button-hover: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --button-active: #f97316;
+  --grid-dot: #c4b5fd;
+  --node-border: #1f2937;
+  --node-shadow: rgba(15, 23, 42, 0.12);
+  --node-surface: rgba(255, 255, 255, 0.95);
+  --port-bg: #1e1b4b;
+  --port-border: #eef2ff;
+}
+
+body.dark {
+  --bg: #0b1120;
+  --bg-accent: #111827;
+  --text: #e2e8f0;
+  --toolbar-bg: rgba(15, 23, 42, 0.92);
+  --toolbar-text: #e2e8f0;
+  --toolbar-border: rgba(148, 163, 184, 0.2);
+  --button-bg: linear-gradient(135deg, #6366f1, #22d3ee);
+  --button-hover: linear-gradient(135deg, #818cf8, #38bdf8);
+  --button-active: #f59e0b;
+  --grid-dot: #1f2a44;
+  --node-border: #94a3b8;
+  --node-shadow: rgba(15, 23, 42, 0.5);
+  --node-surface: rgba(15, 23, 42, 0.9);
+  --port-bg: #0f172a;
+  --port-border: #cbd5f5;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Inter", Tahoma, sans-serif;
+  background: radial-gradient(circle at top left, var(--bg-accent), var(--bg));
+  color: var(--text);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--toolbar-bg);
+  color: var(--toolbar-text);
+  align-items: center;
+  border-bottom: 1px solid var(--toolbar-border);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.toolbar button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--button-bg);
+  color: #fff;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+}
+
+.toolbar button:hover {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.toolbar button.active {
+  background: var(--button-active);
+}
+
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+main {
+  height: calc(100vh - 64px);
+}
+
+.canvas {
+  position: relative;
+  height: 100%;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 0);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
+.connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+}
+
+.connection-line {
+  pointer-events: stroke;
+  stroke-linecap: round;
+}
+
+.connection-line.selected {
+  stroke-width: 5;
+}
+
+.node {
+  position: absolute;
+  border: 2px solid var(--node-border);
+  border-radius: 12px;
+  background: var(--node-surface);
+  min-width: 160px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 10px 24px var(--node-shadow);
+}
+
+.node.selected {
+  outline: 3px solid #6366f1;
+}
+
+.node__image {
+  width: 100%;
+  height: 40%;
+  background: rgba(224, 231, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.node__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.node__content {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.node__title {
+  font-weight: 700;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+}
+
+.node__notes {
+  flex: 1;
+  border: none;
+  resize: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.resizer {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--node-border);
+  cursor: se-resize;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.port {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--port-bg);
+  border: 2px solid var(--port-border);
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+body.dark .toolbar__group,
+body.dark .toolbar label {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+body.dark .node__image {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.port.input {
+  left: -8px;
+}
+
+.port.output {
+  right: -8px;
+}
