@@ -1,0 +1,15 @@
+{
+  "name": "Hikaye Diyagram Tuvali",
+  "short_name": "Hikaye Tuval",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f3f7",
+  "theme_color": "#d9e2ff",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

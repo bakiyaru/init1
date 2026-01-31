@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hikaye Diyagram Tuvali</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body class="theme-light">
+    <header class="toolbar">
+      <div class="toolbar__group">
+        <button id="add-node" class="btn">Oluştur</button>
+        <label class="btn btn--split">
+          Renk
+          <input id="node-color" type="color" value="#6f8cff" />
+        </label>
+        <button id="connect-mode" class="btn">Bağlantı modu</button>
+        <label class="btn btn--split">
+          Çizgi rengi
+          <input id="line-color" type="color" value="#c2c6ff" />
+        </label>
+        <label class="btn btn--split">
+          Çerçeve PNG
+          <input id="frame-image" type="file" accept="image/png" />
+        </label>
+        <label class="btn btn--split">
+          Resim ekle
+          <input id="node-image" type="file" accept="image/*" />
+        </label>
+      </div>
+      <div class="toolbar__group">
+        <button id="delete-mode" class="btn">Sil</button>
+        <button id="undo" class="btn">Geri al</button>
+        <button id="redo" class="btn">İleri al</button>
+        <button id="pick-folder" class="btn">Kayıt klasörü</button>
+        <button id="save" class="btn">Kayıt et</button>
+        <button id="theme-toggle" class="btn">Tema seçimi</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div id="canvas" class="canvas" tabindex="0">
+        <svg id="connections" class="connections"></svg>
+        <div id="nodes" class="nodes"></div>
+      </div>
+    </main>
+
+    <div id="context-menu" class="context-menu" hidden>
+      <button data-action="add-node">Oluştur</button>
+      <button data-action="connect-mode">Bağlantı modu</button>
+      <button data-action="delete-mode">Sil</button>
+      <button data-action="undo">Geri al</button>
+      <button data-action="redo">İleri al</button>
+      <button data-action="pick-folder">Kayıt klasörü</button>
+      <button data-action="save">Kayıt et</button>
+      <button data-action="theme-toggle">Tema seçimi</button>
+    </div>
+
+    <div id="detail-modal" class="modal" hidden>
+      <div class="modal__content">
+        <header>
+          <h2>Detaylar</h2>
+          <button id="detail-close" class="icon-btn">✕</button>
+        </header>
+        <div class="modal__body">
+          <div class="modal__row">
+            <label>Başlık</label>
+            <div class="editable">
+              <input id="detail-title" type="text" disabled />
+              <button id="edit-title" class="icon-btn">✎</button>
+            </div>
+          </div>
+          <div class="modal__row">
+            <label>Detay metni</label>
+            <div class="editable">
+              <textarea id="detail-notes" rows="6" disabled></textarea>
+              <button id="edit-notes" class="icon-btn">✎</button>
+            </div>
+          </div>
+        </div>
+        <footer class="modal__footer">
+          <span>Değişiklikler pencere kapatıldığında kaydedilir.</span>
+        </footer>
+      </div>
+    </div>
+
+    <script src="renderer.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./service-worker.js");
+      }
+    </script>
+  </body>
+</html>
